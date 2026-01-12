@@ -1,0 +1,135 @@
+---
+title: CLI
+description: Snyth CLI to manage your UI components.
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+# CLI Reference
+
+The Snyth CLI is the fastest way to add, manage, and remove components in your React and React Native projects.
+
+## Installation
+
+You don't need to install the CLI globally. You can run it directly using your preferred package manager:
+
+<Tabs items={[ 'npm','pnpm', 'yarn', 'bun']}>
+  <Tab value="pnpm">
+    ```bash
+    npm snyth init
+    ```
+  </Tab>
+  <Tab value="npm">
+    ```bash
+    npx snyth init
+    ```
+  </Tab>
+  <Tab value="yarn">
+    ```bash
+    npx snyth init
+    ```
+  </Tab>
+  <Tab value="bun">
+    ```bash
+bunx snyth init
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+## Commands
+
+### `init`
+
+Setup `snyth.config.json` in your project root. This command will ask for your project type (React or React Native) and preferred directory.
+
+```bash
+snyth init
+
+```
+
+### `list`
+
+List all components available in the Snyth registry and check their installation status.
+
+```bash
+snyth list
+
+```
+
+### `add`
+
+Download components into your project. You can provide a specific component name.
+
+```bash
+snyth add button
+
+```
+
+### `remove`
+
+Delete components from your project. This command supports multiple arguments to clean up several files at once.
+
+```bash
+snyth remove button card input
+
+```
+
+---
+
+## Workflow
+
+Follow these steps to integrate Snyth into a new project:
+
+<Steps>
+<Step>
+
+### Initialize
+
+Run `snyth init` to configure your environment and create the `snyth.config.json` file.
+
+</Step>
+
+<Step>
+
+### Browse
+
+Use `snyth list` to see what components are currently available in our cloud registry.
+
+</Step>
+
+<Step>
+
+### Install
+
+Run `snyth add &lt;name&gt;` to pull the source code into your local directory.
+
+</Step>
+</Steps>
+
+---
+
+## Configuration
+
+The CLI uses a `snyth.config.json` file to track your preferences.
+
+```json
+{
+  "projectType": "react-native",
+  "ts": true,
+  "dir": "./src/components/snyth",
+  "components": ["button"]
+}
+
+```
+
+| Property      | Description                                        |
+| ------------- | -------------------------------------------------- |
+| `projectType` | Either `react` or `react-native`.                  |
+| `ts`          | Boolean indicating if the project uses TypeScript. |
+| `dir`         | The local path where components are saved.         |
+| `components`  | An array of currently installed component IDs.     |
+
+---
