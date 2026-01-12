@@ -1,0 +1,44 @@
+---
+title: Components
+description: Explore the Snyth registry of premium, high-performance UI blocks.
+---
+
+## Choose Your Platform
+
+Snyth provides a dual-platform UI registry. Each component is architected specifically for its environment—using **motion/react** for the web and **React Native Reanimated** for mobile—to ensure zero compromises on performance.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 ">
+  <a href="/docs/web/button" className="no-underline flex">
+    <div className="flex flex-col h-full px-8 pb-4  border rounded-2xl bg-fd-card  transition-all cursor-pointer group  w-full">
+
+      <h3 className="text-2xl font-bold  group-hover:text-fd-primary transition-colors">Snyth for Web</h3>
+      <p className="text-sm text-fd-muted-foreground leading-relaxed flex-grow">
+        Modern UI blocks built for **Next.js** and **Tailwind CSS 4**. Optimized for server components and fluid web animations using **motion/react**.
+      </p>
+      <div className=" text-sm font-medium text-fd-primary flex items-center gap-1">
+        Browse Web Blocks      
+        </div>
+    </div>
+  </a>
+
+  <a href="/docs/mobile/button" className="no-underline flex">
+    <div className="flex flex-col h-full px-8 pb-4 border rounded-2xl bg-fd-card  transition-all cursor-pointer group w-full">
+      <h3 className="text-2xl font-bold  group-hover:text-fd-primary transition-colors">Snyth for Mobile</h3>
+      <p className="text-sm text-fd-muted-foreground leading-relaxed flex-grow">
+        Native blocks for **Expo** and **React Native**. Powered by **Reanimated Worklets** to ensure high-frame-rate performance on the UI thread.
+      </p>
+      <div className=" text-sm font-medium text-fd-primary flex items-center gap-1">
+        Browse Mobile Blocks
+    </div>
+    </div>
+  </a>
+</div>
+
+---
+
+## Smart Installation
+
+Every component in the registry can be added directly to your project using the **Snyth CLI**. The CLI automatically detects your `projectType` from your `snyth.config.json` and fetches the compatible version of the code.
+
+```bash
+npx snyth add [component-name]

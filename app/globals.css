@@ -1,26 +1,78 @@
 @import "tailwindcss";
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@layer base {
+    :root {
+        /* --- LIGHT MODE VARIABLES --- */
+        --background: 0 0% 100%;
+        --foreground: 0 0% 10%;
+        --primary: 16 56% 62%;
+        /* Your Orange/Earth Tone */
+        --primary-foreground: 0 0% 100%;
+        --muted: 0 0% 96.1%;
+        --muted-foreground: 0 0% 45%;
+        --border: 0 0% 89.8%;
+
+        /* Fumadocs UI Overrides - Light */
+        --fd-background: hsl(var(--background));
+        --fd-foreground: hsl(var(--foreground));
+        --fd-primary: hsl(var(--primary));
+        --fd-primary-foreground: hsl(var(--primary-foreground));
+        --fd-muted: hsl(var(--muted));
+        --fd-muted-foreground: hsl(var(--muted-foreground));
+        --fd-border: hsl(var(--border));
+    }
+
+    .dark {
+        /* --- DARK MODE VARIABLES --- */
+        --background: 0 0% 7%;
+        --foreground: 0 0% 90%;
+        --primary: 16 56% 62%;
+        /* Keeping brand color consistent */
+        --primary-foreground: 0 0% 7%;
+        /* Darker text for contrast on orange */
+        --muted: 0 0% 15%;
+        --muted-foreground: 0 0% 65%;
+        --border: 0 0% 20%;
+
+        /* Fumadocs UI Overrides - Dark */
+        --fd-background: hsl(var(--background));
+        --fd-foreground: hsl(var(--foreground));
+        --fd-primary: hsl(var(--primary));
+        --fd-primary-foreground: hsl(var(--primary-foreground));
+        --fd-muted: hsl(var(--muted));
+        --fd-muted-foreground: hsl(var(--muted-foreground));
+        --fd-border: hsl(var(--border));
+    }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    /* Tailwind Class Mapping */
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+    --color-primary: hsl(var(--primary));
+    --color-primary-foreground: hsl(var(--primary-foreground));
+    --color-muted: hsl(var(--muted));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+    --color-border: hsl(var(--border));
+
+    /* Smooth functional mapping for Fumadocs internal components */
+    --color-fd-background: var(--color-background);
+    --color-fd-foreground: var(--color-foreground);
+    --color-fd-primary: var(--color-primary);
+    --color-fd-primary-foreground: var(--color-primary-foreground);
+    --color-fd-border: var(--color-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+@layer base {
+    * {
+        @apply border-border;
+    }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+
 }
